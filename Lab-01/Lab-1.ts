@@ -2,6 +2,12 @@
 //Task 1:
 //Create an interface Listing that will represent an object
 //from the listings array below to resolve the type error.
+
+// jacob asmar
+// if u see this message the sort function and filter function gave me a headache you owe me some advil
+
+
+
 interface Listing {
   id: string;
   price: string;
@@ -10,6 +16,8 @@ interface Listing {
   MLSnumber: string;
   photo: string;
   description: string;
+  isSold?: boolean;
+  currentOwner?: string;
 
   propertySummary: {
     propertyType: string;
@@ -512,6 +520,8 @@ const listings: Listing[] = [
  * from the array above
  */
 //WRITE YOUR CODE BELOW
+let listings0: Listing = listings[0];
+console.log(listings0);
 
 /**
  * Task-3:
@@ -525,7 +535,12 @@ const listings: Listing[] = [
  * Make sure to add them as OPTIONAL properties
  */
 //WRITE YOUR CODE BELOW
-console.log(parseInt((listings[2].price).replace("$","").replace(",","")) * 0.02)
+const listing0updated = {
+  ...listings0,
+  issold: false,
+  currentOwner: "jane doe"
+}
+
 
 /**
  * NOTE: THIS TASK IS TRICKY!
@@ -543,6 +558,10 @@ console.log(parseInt((listings[2].price).replace("$","").replace(",","")) * 0.02
  * AND CHECK parseInt() to help changing quantifiable strings to numbers
  */
 //WRITE YOUR CODE BELOW
+function realtorFees(listing: Listing): number {
+  let price = parseInt(listing.price.replace("$", "").replace(",", ""));
+  return price <= 450000 ? price * 0.025 : price * 0.02;
+}
 
 /**
  * Task-5:
@@ -550,6 +569,15 @@ console.log(parseInt((listings[2].price).replace("$","").replace(",","")) * 0.02
  * according to their built year
  */
 //WRITE YOUR CODE BELOW
+
+const listingAscendingly = [...listings].sort((a, b) => {
+  let newA = parseInt(a.propertySummary.builtIn);
+  let newB = parseInt(b.propertySummary.builtIn);
+
+  return newA - newB;
+});
+
+
 
 /**
  * Task-6:
@@ -559,3 +587,9 @@ console.log(parseInt((listings[2].price).replace("$","").replace(",","")) * 0.02
  * This array should result in two listings only
  */
 //WRITE YOUR CODE BELOW
+
+const townhouseListings = listings.filter(
+  (listing) => listing.propertySummary.buildingType === "Townhouse"
+);
+
+console.log(townhouseListings)
