@@ -1,0 +1,85 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #0c0d0e;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+h1,
+.main-title {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 30px;
+}
+
+.ResortContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  background-color: #121418;
+  padding: 30px 20px;
+  border-radius: 6px;
+}
+
+.ResortCard {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.ResortCard img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.ResortCard h2 {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+
+.ResortCard h3 {
+  font-size: 0.88rem;
+  font-weight: normal;
+  font-style: italic;
+  color: #a0a0a0;
+  margin-bottom: 8px;
+}
+
+.ResortCard .rating {
+  font-size: 0.95rem;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.ResortCard .rating.high {
+  color: #22c55e;
+}
+
+.ResortCard .rating.low {
+  color: #ef4444;
+}
+
+.ResortCard .price {
+  font-size: 0.88rem;
+  color: #a0a0a0;
+}
